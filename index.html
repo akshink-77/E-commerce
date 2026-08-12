@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="multi.css">
+    <title>MarketHub | Multi-Vendor Commerce</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg main-navbar">
+
+    <div class="container-fluid px-4">
+
+        <a class="navbar-brand logo" href="#">
+            <span>Market</span>Hub
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+        >
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+
+            <div class="search-box mx-auto">
+                <i class="bi bi-search"></i>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search products, brands and categories..."
+                >
+            </div>
+
+            <div class="nav-actions">
+
+                <button class="nav-icon">
+                    <i class="bi bi-heart"></i>
+                </button>
+
+                <button
+                    class="nav-icon cart-button"
+                    onclick="openCart()"
+                >
+                    <i class="bi bi-cart3"></i>
+                    <span id="cartCount">0</span>
+                </button>
+
+                <button
+                    class="vendor-button"
+                    onclick="showDashboard()"
+                >
+                    <i class="bi bi-shop"></i>
+                    Vendor Dashboard
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+
+            <span class="hero-label">
+                MULTI-VENDOR MARKETPLACE
+            </span>
+
+            <h1>
+                Everything you need.
+                <br>
+                From <span>everywhere.</span>
+            </h1>
+
+            <p>
+                Discover products from trusted vendors,
+                compare prices, shop securely and track
+                every order from one powerful marketplace.
+            </p>
+
+            <button
+                class="primary-btn"
+                onclick="scrollToProducts()"
+            >
+                Start Shopping
+                <i class="bi bi-arrow-right"></i>
+            </button>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div>
+                <strong>12K+</strong>
+                <small>Products</small>
+            </div>
+
+            <div>
+                <strong>850+</strong>
+                <small>Vendors</small>
+            </div>
+
+            <div>
+                <strong>98%</strong>
+                <small>Happy Customers</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PLATFORM FEATURES ================= -->
+
+<section class="feature-section">
+
+    <div class="feature-card">
+        <i class="bi bi-shield-check"></i>
+        <div>
+            <h4>Secure Payments</h4>
+            <p>Protected checkout and payment processing.</p>
+        </div>
+    </div>
+
+    <div class="feature-card">
+        <i class="bi bi-truck"></i>
+        <div>
+            <h4>Fast Delivery</h4>
+            <p>Real-time delivery and order tracking.</p>
+        </div>
+    </div>
+
+    <div class="feature-card">
+        <i class="bi bi-shop"></i>
+        <div>
+            <h4>Verified Vendors</h4>
+            <p>Shop confidently from trusted sellers.</p>
+        </div>
+    </div>
+
+    <div class="feature-card">
+        <i class="bi bi-headset"></i>
+        <div>
+            <h4>24/7 Support</h4>
+            <p>Customer and vendor support anytime.</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ================= MAIN SHOP ================= -->
+
+<main class="container-fluid shop-container" id="productsSection">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">EXPLORE MARKETPLACE</span>
+            <h2>Popular Products</h2>
+        </div>
+
+        <div class="sort-box">
+
+            <label>Sort:</label>
+
+            <select id="sortSelect">
+                <option value="default">Recommended</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <div class="shop-layout">
+
+
+        <!-- ================= FILTER SIDEBAR ================= -->
+
+        <aside class="filter-sidebar">
+
+            <div class="filter-header">
+
+                <h3>Filters</h3>
+
+                <button onclick="resetFilters()">
+                    Reset
+                </button>
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <h4>Categories</h4>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="category"
+                        value="all"
+                        checked
+                    >
+                    All Products
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="category"
+                        value="electronics"
+                    >
+                    Electronics
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="category"
+                        value="fashion"
+                    >
+                    Fashion
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="category"
+                        value="home"
+                    >
+                    Home & Living
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="category"
+                        value="sports"
+                    >
+                    Sports
+                </label>
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <h4>Price Range</h4>
+
+                <input
+                    type="range"
+                    min="500"
+                    max="100000"
+                    value="100000"
+                    id="priceRange"
+                >
+
+                <div class="price-display">
+                    Up to ₹<span id="priceValue">100000</span>
+                </div>
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <h4>Rating</h4>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="4"
+                        id="ratingFilter"
+                    >
+                    4★ & above
+                </label>
+
+            </div>
+
+
+            <div class="vendor-promo">
+
+                <i class="bi bi-shop-window"></i>
+
+                <h4>Become a Vendor</h4>
+
+                <p>
+                    Start selling your products
+                    on MarketHub.
+                </p>
+
+                <button onclick="showVendorRegistration()">
+                    Start Selling
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ================= PRODUCT GRID ================= -->
+
+        <section class="products-area">
+
+            <div
+                class="product-grid"
+                id="productGrid"
+            >
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ================= CART DRAWER ================= -->
+
+<div
+    class="overlay"
+    id="overlay"
+    onclick="closeCart()"
+></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+
+    <div class="cart-header">
+
+        <div>
+            <span>SHOPPING CART</span>
+            <h3>Your Cart</h3>
+        </div>
+
+        <button onclick="closeCart()">
+            <i class="bi bi-x-lg"></i>
+        </button>
+
+    </div>
+
+
+    <div
+        class="cart-items"
+        id="cartItems"
+    >
+    </div>
+
+
+    <div class="cart-summary">
+
+        <div>
+            <span>Subtotal</span>
+            <strong id="cartSubtotal">₹0</strong>
+        </div>
+
+        <div>
+            <span>Delivery</span>
+            <strong>FREE</strong>
+        </div>
+
+        <div class="total-row">
+            <span>Total</span>
+            <strong id="cartTotal">₹0</strong>
+        </div>
+
+        <button
+            class="checkout-btn"
+            onclick="openCheckout()"
+        >
+            Proceed to Checkout
+            <i class="bi bi-arrow-right"></i>
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- ================= CHECKOUT MODAL ================= -->
+
+<div
+    class="modal fade"
+    id="checkoutModal"
+    tabindex="-1"
+>
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content custom-modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="section-label">
+                        SECURE CHECKOUT
+                    </span>
+
+                    <h3>Complete Your Order</h3>
+                </div>
+
+                <button
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                ></button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="checkout-steps">
+
+                    <span class="active">
+                        1. Address
+                    </span>
+
+                    <span>
+                        2. Payment
+                    </span>
+
+                    <span>
+                        3. Confirmation
+                    </span>
+
+                </div>
+
+
+                <div class="checkout-grid">
+
+                    <div>
+
+                        <h4>Delivery Address</h4>
+
+                        <input
+                            type="text"
+                            placeholder="Full Name"
+                            class="form-control"
+                        >
+
+                        <input
+                            type="text"
+                            placeholder="Phone Number"
+                            class="form-control"
+                        >
+
+                        <textarea
+                            placeholder="Full Delivery Address"
+                            class="form-control"
+                        ></textarea>
+
+                        <div class="address-row">
+
+                            <input
+                                type="text"
+                                placeholder="City"
+                                class="form-control"
+                            >
+
+                            <input
+                                type="text"
+                                placeholder="PIN Code"
+                                class="form-control"
+                            >
+
+                        </div>
+
+
+                        <h4 class="payment-title">
+                            Payment Method
+                        </h4>
+
+                        <label class="payment-option">
+
+                            <input
+                                type="radio"
+                                name="payment"
+                                checked
+                            >
+
+                            <i class="bi bi-credit-card"></i>
+
+                            <span>
+                                Card / UPI
+                            </span>
+
+                        </label>
+
+                        <label class="payment-option">
+
+                            <input
+                                type="radio"
+                                name="payment"
+                            >
+
+                            <i class="bi bi-cash-stack"></i>
+
+                            <span>
+                                Cash on Delivery
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div class="order-preview">
+
+                        <h4>Order Summary</h4>
+
+                        <div id="checkoutItems"></div>
+
+                        <hr>
+
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <strong id="checkoutSubtotal">
+                                ₹0
+                            </strong>
+                        </div>
+
+                        <div class="summary-line">
+                            <span>Shipping</span>
+                            <strong>FREE</strong>
+                        </div>
+
+                        <div class="summary-line grand-total">
+                            <span>Total</span>
+                            <strong id="checkoutTotal">
+                                ₹0
+                            </strong>
+                        </div>
+
+                        <button
+                            class="place-order-btn"
+                            onclick="placeOrder()"
+                        >
+                            Place Order
+                            <i class="bi bi-lock"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= ORDER TRACKING ================= -->
+
+<div
+    class="modal fade"
+    id="trackingModal"
+    tabindex="-1"
+>
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content custom-modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="section-label">
+                        ORDER TRACKING
+                    </span>
+
+                    <h3 id="trackingOrder">
+                        Order #MH1001
+                    </h3>
+                </div>
+
+                <button
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                ></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="tracking-status">
+
+                    <div class="tracking-step completed">
+
+                        <div class="track-icon">
+                            <i class="bi bi-check"></i>
+                        </div>
+
+                        <div>
+                            <strong>Order Confirmed</strong>
+                            <p>Today, 10:20 AM</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="tracking-line"></div>
+
+
+                    <div class="tracking-step completed">
+
+                        <div class="track-icon">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        <div>
+                            <strong>Processing</strong>
+                            <p>Today, 12:45 PM</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="tracking-line"></div>
+
+
+                    <div class="tracking-step active-track">
+
+                        <div class="track-icon">
+                            <i class="bi bi-truck"></i>
+                        </div>
+
+                        <div>
+                            <strong>Out for Delivery</strong>
+                            <p>Expected today</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="tracking-line"></div>
+
+
+                    <div class="tracking-step">
+
+                        <div class="track-icon">
+                            <i class="bi bi-house-check"></i>
+                        </div>
+
+                        <div>
+                            <strong>Delivered</strong>
+                            <p>Pending</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= VENDOR DASHBOARD ================= -->
+
+<div
+    class="modal fade"
+    id="vendorModal"
+    tabindex="-1"
+>
+
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+
+        <div class="modal-content vendor-modal">
+
+            <div class="vendor-dashboard">
+
+                <aside class="vendor-sidebar">
+
+                    <div class="vendor-logo">
+                        Market<span>Hub</span>
+                    </div>
+
+                    <div class="vendor-profile">
+
+                        <div class="avatar">
+                            AK
+                        </div>
+
+                        <div>
+                            <strong>Akshin Store</strong>
+                            <small>Verified Vendor</small>
+                        </div>
+
+                    </div>
+
+
+                    <nav>
+
+                        <button class="active">
+                            <i class="bi bi-grid"></i>
+                            Overview
+                        </button>
+
+                        <button>
+                            <i class="bi bi-box"></i>
+                            Products
+                        </button>
+
+                        <button>
+                            <i class="bi bi-bag"></i>
+                            Orders
+                        </button>
+
+                        <button>
+                            <i class="bi bi-bar-chart"></i>
+                            Analytics
+                        </button>
+
+                        <button>
+                            <i class="bi bi-wallet2"></i>
+                            Payments
+                        </button>
+
+                    </nav>
+
+                </aside>
+
+
+                <div class="vendor-main">
+
+                    <div class="vendor-top">
+
+                        <div>
+                            <span class="section-label">
+                                VENDOR CENTER
+                            </span>
+
+                            <h2>Dashboard</h2>
+                        </div>
+
+                        <button
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                        ></button>
+
+                    </div>
+
+
+                    <div class="dashboard-cards">
+
+                        <div class="dashboard-card">
+
+                            <span>Total Sales</span>
+
+                            <strong>₹2,84,500</strong>
+
+                            <small>
+                                <i class="bi bi-arrow-up"></i>
+                                12.8% this month
+                            </small>
+
+                        </div>
+
+                        <div class="dashboard-card">
+
+                            <span>Total Orders</span>
+
+                            <strong>1,248</strong>
+
+                            <small>
+                                <i class="bi bi-arrow-up"></i>
+                                8.4% this month
+                            </small>
+
+                        </div>
+
+                        <div class="dashboard-card">
+
+                            <span>Products</span>
+
+                            <strong>86</strong>
+
+                            <small>
+                                4 pending approval
+                            </small>
+
+                        </div>
+
+                        <div class="dashboard-card">
+
+                            <span>Rating</span>
+
+                            <strong>4.8 ★</strong>
+
+                            <small>
+                                From 542 reviews
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-content">
+
+                        <div class="recent-orders">
+
+                            <div class="dashboard-heading">
+
+                                <h3>Recent Orders</h3>
+
+                                <button>
+                                    View All
+                                </button>
+
+                            </div>
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Order</th>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Status</th>
+                                        <th>Total</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>#MH1001</td>
+                                        <td>Rahul K</td>
+                                        <td>MacBook Air</td>
+                                        <td>
+                                            <span class="status shipped">
+                                                Shipped
+                                            </span>
+                                        </td>
+                                        <td>₹89,990</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>#MH1002</td>
+                                        <td>Arjun P</td>
+                                        <td>Running Shoes</td>
+                                        <td>
+                                            <span class="status pending">
+                                                Processing
+                                            </span>
+                                        </td>
+                                        <td>₹4,999</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>#MH1003</td>
+                                        <td>Neha S</td>
+                                        <td>Smart Watch</td>
+                                        <td>
+                                            <span class="status delivered">
+                                                Delivered
+                                            </span>
+                                        </td>
+                                        <td>₹6,499</td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= INVOICE ================= -->
+
+<div
+    class="modal fade"
+    id="invoiceModal"
+    tabindex="-1"
+>
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content invoice-modal">
+
+            <div class="invoice-header">
+
+                <div>
+                    <h2>Market<span>Hub</span></h2>
+                    <p>Multi-Vendor Commerce Platform</p>
+                </div>
+
+                <div>
+                    <strong>INVOICE</strong>
+                    <p>#MH1001</p>
+                </div>
+
+            </div>
+
+
+            <div class="invoice-body">
+
+                <div class="invoice-info">
+
+                    <div>
+                        <span>Bill To</span>
+                        <strong>Akshin K</strong>
+                        <p>Kozhikode, Kerala<br>India - 673001</p>
+                    </div>
+
+                    <div>
+                        <span>Invoice Date</span>
+                        <strong>11 Aug 2026</strong>
+                    </div>
+
+                    <div>
+                        <span>Payment</span>
+                        <strong>Paid</strong>
+                    </div>
+
+                </div>
+
+
+                <table class="invoice-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>MacBook Air M3</td>
+                            <td>1</td>
+                            <td>₹89,990</td>
+                            <td>₹89,990</td>
+                        </tr>
+
+                        <tr>
+                            <td>Wireless Mouse</td>
+                            <td>1</td>
+                            <td>₹1,499</td>
+                            <td>₹1,499</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+
+                <div class="invoice-total">
+
+                    <div>
+                        <span>Subtotal</span>
+                        <strong>₹91,489</strong>
+                    </div>
+
+                    <div>
+                        <span>Shipping</span>
+                        <strong>₹0</strong>
+                    </div>
+
+                    <div class="invoice-grand">
+                        <span>Grand Total</span>
+                        <strong>₹91,489</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="invoice-footer">
+
+                <p>
+                    Thank you for shopping with MarketHub.
+                </p>
+
+                <button onclick="window.print()">
+                    <i class="bi bi-printer"></i>
+                    Print Invoice
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= BOOTSTRAP ================= -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script src="app.js"></script>
+
+</body>
+</html>
